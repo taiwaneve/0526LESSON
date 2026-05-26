@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>路口查詢</title>
+</head>
+<body>
+  <h1>易肇事路口查詢</h1>
+
+  <form method="get" action="/opendata">
+    <label for="road">請輸入路名：</label>
+    <input type="text" id="road" name="road" value="{{ keyword or '' }}" placeholder="例如：臺灣大道" required>
+    <input type="submit" value="查詢">
+  </form>
+
+  {% if keyword %}
+    <p>查詢路名：<strong>{{ keyword }}</strong></p>
+    <p>找到 {{ results | length }} 筆相關路口</p>
+    {% if results %}
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>路口名稱</th>
+            <th>轄區分局</th>
+            <th>總件數</th>
+            <th>主要肇因</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in results %}
+            <tr>
+              <td>{{ item.路口名稱 }}</td>
+              <td>{{ item.轄區分局 }}</td>
+              <td>{{ item.總件數 }}</td>
+              <td>{{ item.主要肇因 }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>查無符合的路口資料，請試試其他路名關鍵字。</p>
+    {% endif %}
+  {% endif %}
+
+  <p><a href="/">返回首頁</a></p>
+</body>
+</html>
